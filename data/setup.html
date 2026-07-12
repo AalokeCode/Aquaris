@@ -8,17 +8,17 @@
     <link rel="stylesheet" href="/app.css">
     <script src="/setup.js" defer></script>
   </head>
-  <body class="grid min-h-screen place-items-center bg-[#07090c] p-4 font-sans text-[#edf3f7] antialiased">
-    <main class="w-full max-w-xl overflow-hidden rounded-2xl bg-[#eaf0f5] text-[#11151b]">
-      <div class="bg-[#84a7ff] p-6 sm:p-8"><span class="component-index text-[#344979]">First-time setup</span><div class="mt-10 grid size-14 place-items-center rounded-xl bg-[#0d1426] text-[#84a7ff]"><svg class="size-7 fill-none stroke-current stroke-[1.8]" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14M16 17C9 17 5 13 5 6c7 0 11 4 11 11Zm0-5c1-6 5-9 11-9 0 7-4 11-11 11Z"/></svg></div><h1 class="mt-5 max-w-md text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Bring the garden online—locally.</h1><p class="mt-3 max-w-md text-sm leading-6 text-[#344979]">Choose the 2.4 GHz network this ESP8266 should join. No cloud account is involved.</p></div>
+  <body class="grid min-h-screen place-items-center bg-aq-shell p-4 font-sans text-aq-paper antialiased">
+    <main class="w-full max-w-xl overflow-hidden rounded-xl bg-aq-panel text-aq-ink">
+      <div class="bg-aq-accent p-6 sm:p-8"><span class="component-index text-aq-accent-deep">First-time setup</span><div class="mt-10 grid size-14 place-items-center rounded-lg bg-aq-accent-ink text-aq-accent"><svg class="size-7 fill-none stroke-current stroke-[1.8]" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14M16 17C9 17 5 13 5 6c7 0 11 4 11 11Zm0-5c1-6 5-9 11-9 0 7-4 11-11 11Z"/></svg></div><h1 class="mt-5 max-w-md text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Connect Aquaris</h1><p class="mt-3 max-w-md text-sm leading-6 text-aq-accent-deep">Choose the 2.4 GHz network this ESP8266 should join. No cloud account is involved.</p></div>
       <form id="setup-form" class="grid gap-5 p-6 sm:p-8">
-        <label class="text-field"><span>Wi-Fi network</span><div class="flex"><input id="setup-ssid" class="min-w-0 flex-1 rounded-r-none" required maxlength="32" autocomplete="off"><button id="scan-wifi" class="rounded-r-lg border border-l-0 border-[#c8d2da] bg-white px-4 text-sm font-semibold" type="button">Scan</button></div></label>
+        <label class="text-field"><span>Wi-Fi network</span><div class="flex"><input id="setup-ssid" class="min-w-0 flex-1 rounded-r-none" required maxlength="32" autocomplete="off"><button id="scan-wifi" class="rounded-r-lg border border-l-0 border-aq-line bg-aq-panel-high px-4 text-sm font-semibold" type="button">Scan</button></div></label>
         <div id="network-list" class="network-list" hidden></div>
         <label class="text-field"><span>Wi-Fi password</span><input id="setup-wifi-password" type="password" maxlength="63" autocomplete="current-password"></label>
         <label class="text-field"><span>Dashboard admin password</span><input id="setup-admin-password" type="password" minlength="8" maxlength="63" required autocomplete="new-password"><small>Sign in later as <strong>admin</strong>. Use 8–63 characters.</small></label>
         <input id="setup-timezone" type="hidden" value="330">
         <button id="setup-submit" class="primary-button" type="submit">Save and connect</button>
-        <p id="setup-status" class="text-xs leading-5 text-[#66727c]" role="status" aria-live="polite">Keep this page open while Aquaris restarts.</p>
+        <p id="setup-status" class="text-xs leading-5 text-aq-muted" role="status" aria-live="polite">Keep this page open while Aquaris restarts.</p>
       </form>
     </main>
   </body>

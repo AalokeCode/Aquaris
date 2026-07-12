@@ -8,88 +8,88 @@
     <link rel="stylesheet" href="/app.css">
     <script src="/app.js" defer></script>
   </head>
-  <body class="min-h-screen bg-[#07090c] font-sans text-[#edf3f7] antialiased selection:bg-[#84a7ff] selection:text-[#0d1426]">
-    <a class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-[#11151b]" href="#main-content">Skip to controls</a>
+  <body class="min-h-screen bg-aq-shell font-sans text-aq-paper antialiased selection:bg-aq-accent selection:text-aq-accent-ink">
+    <a class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-aq-panel-high focus:px-4 focus:py-3 focus:text-aq-ink" href="#main-content">Skip to controls</a>
 
-    <header class="flex min-h-18 items-center justify-between gap-4 border-b border-white/10 px-4 md:px-7">
+    <header class="flex min-h-18 items-center justify-between gap-4 border-b border-aq-paper/10 px-4 md:px-7">
       <a class="flex items-center gap-3 text-inherit no-underline" href="#overview" aria-label="Aquaris overview">
-        <span class="grid size-9 place-items-center rounded-lg bg-[#84a7ff] text-[#0d1426]">
+        <span class="grid size-9 place-items-center rounded-lg bg-aq-accent text-aq-accent-ink">
           <svg class="size-5 fill-none stroke-current stroke-[1.8]" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14M16 17C9 17 5 13 5 6c7 0 11 4 11 11Zm0-5c1-6 5-9 11-9 0 7-4 11-11 11Z"/></svg>
         </span>
-        <span class="grid leading-tight"><strong id="brand-name" class="text-lg tracking-[-.03em]">Aquaris</strong><small class="text-[.65rem] font-semibold uppercase tracking-[.16em] text-[#84919d]">Local irrigation OS</small></span>
+        <span class="grid leading-tight"><strong id="brand-name" class="text-lg tracking-[-.03em]">Aquaris</strong><small class="text-[.65rem] font-semibold uppercase tracking-[.16em] text-aq-soft">ESP8266 controller</small></span>
       </a>
-      <div class="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-[#a7b2bc]"><span id="connection-dot" class="status-dot"></span><span id="connection-label">Connecting</span></div>
+      <div class="flex items-center gap-2 rounded-md border border-aq-paper/10 bg-aq-paper/5 px-3 py-2 text-xs text-aq-soft"><span id="connection-dot" class="status-dot"></span><span id="connection-label">Connecting</span></div>
     </header>
 
     <div class="mx-auto grid w-full max-w-[96rem] md:grid-cols-[13rem_minmax(0,1fr)]">
-      <nav class="tabs flex gap-1 overflow-x-auto border-b border-white/10 px-3 py-3 md:min-h-[calc(100vh-4.5rem)] md:flex-col md:border-r md:border-b-0 md:px-4 md:py-7" aria-label="Primary">
-        <p class="mb-3 hidden px-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-[#59636d] md:block">Workspace</p>
-        <button class="tab is-active" data-page="overview" aria-current="page"><span aria-hidden="true">⌁</span>Overview</button>
-        <button class="tab" data-page="settings"><span aria-hidden="true">◫</span>Automation</button>
-        <button class="tab" data-page="system"><span aria-hidden="true">◇</span>Device</button>
-        <div class="mt-auto hidden px-3 pb-2 pt-8 text-xs leading-relaxed text-[#59636d] md:block">ESP8266<br>Local network only</div>
+      <nav class="tabs flex gap-1 overflow-x-auto border-b border-aq-paper/10 px-3 py-3 md:min-h-[calc(100vh-4.5rem)] md:flex-col md:border-r md:border-b-0 md:px-4 md:py-7" aria-label="Primary">
+        <p class="mb-3 hidden px-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-aq-dim md:block">Workspace</p>
+        <button class="tab is-active" data-page="overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-3H4v3Zm10 0h6v-9h-6v9Zm0-16v3h6V4h-6Z"/></svg>Overview</button>
+        <button class="tab" data-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M14 4v6M6 14v6"/></svg>Automation</button>
+        <button class="tab" data-page="system"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m14 0h4M1 15h4m14 0h4"/></svg>Device</button>
+        <div class="mt-auto hidden px-3 pb-2 pt-8 text-xs leading-relaxed text-aq-dim md:block">ESP8266<br>Local network only</div>
       </nav>
 
       <main id="main-content" class="min-w-0 px-4 py-7 md:px-8 md:py-10 lg:px-10">
         <section id="overview" class="page is-active" aria-labelledby="overview-title">
           <div class="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div><p class="mb-2 text-[.68rem] font-bold uppercase tracking-[.16em] text-[#84a7ff]">Live control room</p><h1 id="overview-title" class="max-w-2xl text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Three components. One quiet system.</h1><p class="mt-2 max-w-xl text-sm leading-6 text-[#84919d]">Inspect the soil and climate, then let the relay deliver only the water that is needed.</p></div>
+            <div><p class="mb-2 text-[.68rem] font-bold uppercase tracking-[.16em] text-aq-accent">Overview</p><h1 id="overview-title" class="max-w-2xl text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Soil, climate and pump</h1><p class="mt-2 max-w-xl text-sm leading-6 text-aq-soft">Live readings and the next control state, held locally on this device.</p></div>
             <button id="refresh-reading" class="quiet-button" type="button">Refresh soil</button>
           </div>
 
-          <div id="fault-banner" class="mb-4 flex flex-wrap gap-x-2 rounded-xl bg-[#ffddd8] px-4 py-3 text-sm text-[#8d291f]" role="alert" hidden>
+          <div id="fault-banner" class="mb-4 flex flex-wrap gap-x-2 rounded-xl bg-aq-danger-soft px-4 py-3 text-sm text-aq-danger" role="alert" hidden>
             <strong>Soil sensor needs attention.</strong><span id="fault-message">Check the probe wiring.</span>
           </div>
 
-          <div class="grid gap-3 lg:grid-cols-12">
-            <article class="min-h-80 rounded-2xl bg-[#eaf0f5] p-5 text-[#11151b] sm:p-6 lg:col-span-5">
-              <div class="flex items-start justify-between gap-3"><div><span class="component-index">01 / Soil probe</span><h2 class="mt-2 text-xl font-semibold tracking-[-.03em]">Root-zone moisture</h2></div><span id="soil-health-pill" class="rounded-full bg-white px-3 py-1.5 text-xs font-semibold">Reading</span></div>
+          <div class="grid gap-px overflow-hidden rounded-xl bg-aq-rack p-px lg:grid-cols-12">
+            <article class="min-h-80 bg-aq-panel p-5 text-aq-ink sm:p-6 lg:col-span-5">
+              <div class="flex items-start justify-between gap-3"><div><span class="component-index">01 / Soil probe</span><h2 class="mt-2 text-xl font-semibold tracking-[-.03em]">Root-zone moisture</h2></div><span id="soil-health-pill" class="rounded-md bg-aq-panel-high px-3 py-1.5 text-xs font-semibold" data-state="waiting">Reading</span></div>
               <div class="mt-7 grid items-center gap-6 sm:grid-cols-[10rem_1fr]">
-                <div id="moisture-gauge" class="moisture-ring" aria-label="Soil moisture"><div><strong id="moisture-value">—</strong><span>%</span></div></div>
-                <div><p id="condition-label" class="text-2xl font-semibold tracking-[-.04em]">Taking the first reading…</p><p id="condition-detail" class="mt-2 text-sm leading-6 text-[#5d6872]">The probe wakes briefly to limit corrosion.</p></div>
+                <div id="moisture-gauge" class="moisture-ring" aria-label="Soil moisture"><div><strong id="moisture-value">n/a</strong><span>%</span></div></div>
+                <div><p id="condition-label" class="text-2xl font-semibold tracking-[-.04em]">Waiting for soil data</p><p id="condition-detail" class="mt-2 text-sm leading-6 text-aq-muted">The probe wakes briefly to limit corrosion.</p></div>
               </div>
-              <dl class="mt-7 grid grid-cols-3 border-t border-[#ccd6de] pt-4 text-sm">
-                <div><dt class="metric-label">Raw ADC</dt><dd id="raw-value" class="metric-value">—</dd></div>
+              <dl class="mt-7 grid grid-cols-3 border-t border-aq-line pt-4 text-sm">
+                <div><dt class="metric-label">Raw ADC</dt><dd id="raw-value" class="metric-value">n/a</dd></div>
                 <div><dt class="metric-label">Threshold</dt><dd class="metric-value"><span id="threshold-value">30</span>%</dd></div>
-                <div><dt class="metric-label">Last read</dt><dd id="last-read" class="metric-value text-xs">—</dd></div>
+                <div><dt class="metric-label">Last read</dt><dd id="last-read" class="metric-value text-xs">Not yet</dd></div>
               </dl>
             </article>
 
-            <article class="min-h-80 rounded-2xl bg-[#f8fafb] p-5 text-[#11151b] sm:p-6 lg:col-span-3">
-              <div class="flex items-start justify-between"><div><span class="component-index">02 / DHT11</span><h2 class="mt-2 text-xl font-semibold tracking-[-.03em]">Air climate</h2></div><span id="climate-dot" class="size-2.5 rounded-full bg-[#bbc5cd]" aria-label="Climate sensor status"></span></div>
+            <article class="min-h-80 bg-aq-panel-high p-5 text-aq-ink sm:p-6 lg:col-span-3">
+              <div class="flex items-start justify-between"><div><span class="component-index">02 / DHT11</span><h2 class="mt-2 text-xl font-semibold tracking-[-.03em]">Air climate</h2></div><span id="climate-dot" class="climate-dot size-2.5 rounded-full bg-aq-line" data-state="waiting" aria-label="Climate sensor waiting"></span></div>
               <div class="mt-10 space-y-7">
-                <div><p class="metric-label">Temperature</p><p class="mt-1 text-5xl font-semibold tracking-[-.06em]"><span id="temperature-value">—</span><span class="ml-1 text-xl text-[#66727c]">°C</span></p></div>
-                <div><p class="metric-label">Relative humidity</p><p class="mt-1 text-5xl font-semibold tracking-[-.06em]"><span id="humidity-value">—</span><span class="ml-1 text-xl text-[#66727c]">%</span></p></div>
+                <div><p class="metric-label">Temperature</p><p class="mt-1 text-5xl font-semibold tracking-[-.06em]"><span id="temperature-value">n/a</span><span class="ml-1 text-xl text-aq-muted">°C</span></p></div>
+                <div><p class="metric-label">Relative humidity</p><p class="mt-1 text-5xl font-semibold tracking-[-.06em]"><span id="humidity-value">n/a</span><span class="ml-1 text-xl text-aq-muted">%</span></p></div>
               </div>
-              <p id="climate-status" class="mt-7 border-t border-[#dce3e8] pt-4 text-xs leading-5 text-[#66727c]">Waiting for the first DHT11 sample.</p>
+              <p id="climate-status" class="mt-7 border-t border-aq-line pt-4 text-xs leading-5 text-aq-muted" role="status" aria-live="polite">Waiting for the first DHT11 sample.</p>
             </article>
 
-            <aside class="flex min-h-80 flex-col rounded-2xl bg-[#84a7ff] p-5 text-[#0d1426] sm:p-6 lg:col-span-4">
-              <div class="flex items-start justify-between gap-3"><div><span class="component-index text-[#344979]">03 / Relay + pump</span><h2 class="mt-2 text-xl font-semibold tracking-[-.03em]">12V water delivery</h2></div><span id="pump-icon" class="pump-spinner grid size-9 place-items-center rounded-full border border-[#526fae]" aria-hidden="true">◒</span></div>
-              <div class="mt-8"><strong id="pump-label" class="block text-3xl font-semibold tracking-[-.045em]">Pump is off</strong><span id="state-detail" class="mt-1 block text-sm text-[#344979]">System is ready</span></div>
+            <aside class="flex min-h-80 flex-col bg-aq-accent p-5 text-aq-accent-ink sm:p-6 lg:col-span-4">
+              <div class="flex items-start justify-between gap-3"><div><span class="component-index text-aq-accent-deep">03 / Relay + pump</span><h2 class="mt-2 text-xl font-semibold tracking-[-.03em]">12V water delivery</h2></div><span id="pump-icon" class="pump-spinner grid size-9 place-items-center rounded-full border border-aq-accent-deep" aria-hidden="true"><svg class="size-5 fill-none stroke-current" viewBox="0 0 24 24"><path d="M12 3v5m0 8v5M3 12h5m8 0h5m-3.6-6.4-3.5 3.5m-3.8 3.8-3.5 3.5m10.8 0-3.5-3.5M10.1 9.1 6.6 5.6"/></svg></span></div>
+              <div class="mt-8" role="status" aria-live="polite"><strong id="pump-label" class="block text-3xl font-semibold tracking-[-.045em]">Pump is off</strong><span id="state-detail" class="mt-1 block text-sm text-aq-accent-deep">System is ready</span></div>
               <div class="mt-auto pt-7">
                 <button id="water-now" class="water-button" type="button"><span>Water now</span><small id="dose-label">10 second dose</small></button>
                 <button id="stop-watering" class="stop-button" type="button" hidden>Stop pump now</button>
-                <p class="mt-3 text-xs leading-5 text-[#344979]">Independent 60-second cutoff remains active for every relay command.</p>
+                <p class="mt-3 text-xs leading-5 text-aq-accent-deep">Independent 60-second cutoff remains active for every relay command.</p>
               </div>
             </aside>
           </div>
 
           <div class="mt-3 grid gap-3 xl:grid-cols-[minmax(0,1.35fr)_minmax(20rem,.65fr)]">
-            <section class="rounded-2xl bg-[#eaf0f5] p-5 text-[#11151b] sm:p-6" aria-labelledby="trend-title">
-              <div class="mb-5 flex items-end justify-between gap-4"><div><p class="component-index">Sensor history</p><h2 id="trend-title" class="mt-2 text-xl font-semibold tracking-[-.03em]">Moisture trend</h2></div><span id="sample-count" class="text-xs text-[#66727c]">0 readings</span></div>
-              <div id="chart-empty" class="grid min-h-44 place-items-center border border-dashed border-[#bbc7d0] text-sm text-[#66727c]">The trend appears after two soil readings.</div>
+            <section class="rounded-xl bg-aq-panel p-5 text-aq-ink sm:p-6" aria-labelledby="trend-title">
+              <div class="mb-5 flex items-end justify-between gap-4"><div><p class="component-index">Sensor history</p><h2 id="trend-title" class="mt-2 text-xl font-semibold tracking-[-.03em]">Moisture trend</h2></div><span id="sample-count" class="text-xs text-aq-muted">0 readings</span></div>
+              <div id="chart-empty" class="grid min-h-44 place-items-center border border-dashed border-aq-line text-sm text-aq-muted">The trend appears after two soil readings.</div>
               <svg id="moisture-chart" class="chart h-48 w-full" viewBox="0 0 600 180" role="img" aria-label="Recent soil moisture percentage" hidden><line x1="0" y1="45" x2="600" y2="45"/><line x1="0" y1="90" x2="600" y2="90"/><line x1="0" y1="135" x2="600" y2="135"/><polyline id="chart-line" points=""/></svg>
             </section>
-            <section class="rounded-2xl border border-white/10 bg-[#0d1015] p-5 sm:p-6" aria-labelledby="activity-title">
-              <div class="mb-4"><p class="text-[.68rem] font-bold uppercase tracking-[.16em] text-[#84a7ff]">System journal</p><h2 id="activity-title" class="mt-2 text-xl font-semibold tracking-[-.03em]">Recent activity</h2></div>
-              <ol id="activity-list" class="activity-list"><li>Waiting for device history…</li></ol>
+            <section class="rounded-xl border border-aq-paper/10 bg-aq-raised p-5 sm:p-6" aria-labelledby="activity-title">
+              <div class="mb-4"><p class="text-[.68rem] font-bold uppercase tracking-[.16em] text-aq-accent">System journal</p><h2 id="activity-title" class="mt-2 text-xl font-semibold tracking-[-.03em]">Recent activity</h2></div>
+              <ol id="activity-list" class="activity-list"><li>Waiting for device history</li></ol>
             </section>
           </div>
         </section>
 
         <section id="settings" class="page" aria-labelledby="settings-title" hidden>
-          <div class="mb-8 flex items-end justify-between gap-4"><div><p class="mb-2 text-[.68rem] font-bold uppercase tracking-[.16em] text-[#84a7ff]">Automation plan</p><h1 id="settings-title" class="text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Water with restraint.</h1></div><button class="primary-button hidden sm:inline-flex" type="submit" form="settings-form">Save plan</button></div>
+          <div class="mb-8 flex items-end justify-between gap-4"><div><p class="mb-2 text-[.68rem] font-bold uppercase tracking-[.16em] text-aq-accent">Automation</p><h1 id="settings-title" class="text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Watering plan</h1></div><button class="primary-button hidden sm:inline-flex" type="submit" form="settings-form">Save plan</button></div>
           <form id="settings-form" class="space-y-3">
             <section class="form-section"><div class="form-copy"><span class="component-index">Rules</span><h2>Watering logic</h2><p>Schedules start with a soil reading. Wet conditions are skipped automatically.</p></div><div class="form-fields">
               <label class="switch-row"><span><strong>Automatic watering</strong><small>Use enabled schedules below</small></span><input id="auto-watering" type="checkbox" role="switch"></label>
@@ -114,21 +114,21 @@
         </section>
 
         <section id="system" class="page" aria-labelledby="system-title" hidden>
-          <div class="mb-8"><p class="mb-2 text-[.68rem] font-bold uppercase tracking-[.16em] text-[#84a7ff]">Local controller</p><h1 id="system-title" class="text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Everything runs here.</h1></div>
+          <div class="mb-8"><p class="mb-2 text-[.68rem] font-bold uppercase tracking-[.16em] text-aq-accent">Controller</p><h1 id="system-title" class="text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Device status</h1></div>
           <div class="grid gap-3 lg:grid-cols-12">
-            <section class="rounded-2xl bg-[#84a7ff] p-6 text-[#0d1426] lg:col-span-5"><span class="component-index text-[#344979]">Controller</span><div class="mt-14 grid size-24 place-items-center border-2 border-[#344979] text-xs font-bold tracking-[.2em]">ESP<br>8266</div><h2 class="mt-7 text-2xl font-semibold tracking-[-.04em]">NodeMCU control plane</h2><p class="mt-2 max-w-md text-sm leading-6 text-[#344979]">No Blynk, Home Assistant, or home server. The dashboard and automation execute on this board.</p></section>
-            <dl class="grid overflow-hidden rounded-2xl bg-[#eaf0f5] text-[#11151b] sm:grid-cols-2 lg:col-span-7">
-              <div class="device-stat"><dt>Wi-Fi</dt><dd id="wifi-name">—</dd><span id="wifi-rssi">—</span></div><div class="device-stat"><dt>Address</dt><dd id="ip-address">—</dd><span>Try aquaris.local</span></div>
-              <div class="device-stat"><dt>Uptime</dt><dd id="uptime">—</dd><span>Since last restart</span></div><div class="device-stat"><dt>Free memory</dt><dd id="free-heap">—</dd><span>Dynamic heap</span></div>
-              <div class="device-stat"><dt>Clock</dt><dd id="clock-state">—</dd><span>NTP + browser fallback</span></div><div class="device-stat"><dt>Firmware</dt><dd id="firmware-version">—</dd><span>Aquaris standalone</span></div>
+            <section class="rounded-xl bg-aq-accent p-6 text-aq-accent-ink lg:col-span-5"><span class="component-index text-aq-accent-deep">Controller</span><div class="mt-14 grid size-24 place-items-center border-2 border-aq-accent-deep text-xs font-bold tracking-[.2em]">ESP<br>8266</div><h2 class="mt-7 text-2xl font-semibold tracking-[-.04em]">NodeMCU control plane</h2><p class="mt-2 max-w-md text-sm leading-6 text-aq-accent-deep">Automation and the web interface execute on this board.</p></section>
+            <dl class="grid overflow-hidden rounded-xl bg-aq-panel text-aq-ink sm:grid-cols-2 lg:col-span-7">
+              <div class="device-stat"><dt>Wi-Fi</dt><dd id="wifi-name">Not connected</dd><span id="wifi-rssi">No signal</span></div><div class="device-stat"><dt>Address</dt><dd id="ip-address">Not assigned</dd><span>Try aquaris.local</span></div>
+              <div class="device-stat"><dt>Uptime</dt><dd id="uptime">Not available</dd><span>Since last restart</span></div><div class="device-stat"><dt>Free memory</dt><dd id="free-heap">Not available</dd><span>Dynamic heap</span></div>
+              <div class="device-stat"><dt>Clock</dt><dd id="clock-state">Not synchronized</dd><span>NTP + browser fallback</span></div><div class="device-stat"><dt>Firmware</dt><dd id="firmware-version">Not available</dd><span>Aquaris standalone</span></div>
             </dl>
           </div>
-          <section class="mt-3 flex flex-col justify-between gap-5 rounded-2xl border border-white/10 bg-[#0d1015] p-6 md:flex-row md:items-center"><div><h2 class="text-xl font-semibold">Maintenance</h2><p class="mt-1 text-sm text-[#84919d]">Local firmware update and configuration recovery.</p></div><div class="flex flex-wrap gap-2"><a class="quiet-button" href="/update">Update firmware</a><button id="restart-device" class="quiet-button" type="button">Restart</button><button id="factory-reset" class="danger-link" type="button">Erase settings</button></div></section>
+          <section class="mt-3 flex flex-col justify-between gap-5 border-t border-aq-paper/10 py-6 md:flex-row md:items-center"><div><h2 class="text-xl font-semibold">Maintenance</h2><p class="mt-1 text-sm text-aq-soft">Firmware update and configuration recovery.</p></div><div class="flex flex-wrap gap-2"><a class="quiet-button" href="/update">Update firmware</a><button id="restart-device" class="quiet-button" type="button">Restart</button><button id="factory-reset" class="danger-link" type="button">Erase settings</button></div></section>
         </section>
       </main>
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-    <dialog id="reset-dialog"><form method="dialog"><p class="component-index">Irreversible</p><h2 class="mt-2 text-2xl font-semibold">Erase this controller?</h2><p class="mt-3 text-sm leading-6 text-[#66727c]">This removes Wi-Fi, password, schedules, and calibration. Aquaris will restart in setup mode.</p><div class="mt-6 flex justify-end gap-2"><button value="cancel" class="quiet-button text-[#11151b]">Keep settings</button><button id="confirm-reset" value="confirm" class="danger-button">Erase everything</button></div></form></dialog>
+    <dialog id="reset-dialog"><form method="dialog"><p class="component-index">Irreversible</p><h2 class="mt-2 text-2xl font-semibold">Erase this controller?</h2><p class="mt-3 text-sm leading-6 text-aq-muted">This removes Wi-Fi, password, schedules, and calibration. Aquaris will restart in setup mode.</p><div class="mt-6 flex justify-end gap-2"><button value="cancel" class="quiet-button text-aq-ink">Keep settings</button><button id="confirm-reset" value="confirm" class="danger-button">Erase everything</button></div></form></dialog>
   </body>
 </html>

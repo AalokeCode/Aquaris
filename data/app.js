@@ -53,14 +53,22 @@ function renderStatus(status) {
   $("#brand-name").textContent = status.deviceName;
 
   const percent = Math.round(status.moisture.percent || 0);
-  $("#moisture-value").textContent = status.lastRead ? percent : "—";
+  $("#moisture-value").textContent = status.lastRead ? percent : "n/a";
   $("#moisture-gauge").style.setProperty("--moisture", status.lastRead ? percent : 0);
-  $("#raw-value").textContent = status.lastRead ? status.moisture.raw : "—";
+  $("#raw-value").textContent = status.lastRead ? status.moisture.raw : "n/a";
   $("#threshold-value").textContent = Math.round(status.moisture.threshold);
   $("#last-read").textContent = formatMoment(status.lastRead);
   const [label, detail] = conditionFor(status);
   $("#condition-label").textContent = label;
   $("#condition-detail").textContent = detail;
+  const soilState = status.sensor.fault
+    ? "fault"
+    : !status.lastRead
+      ? "waiting"
+      : percent < status.moisture.threshold
+        ? "dry"
+        : "healthy";
+  $("#soil-health-pill").dataset.state = soilState;
   $("#soil-health-pill").textContent = status.sensor.fault
     ? "Fault"
     : !status.lastRead
@@ -77,13 +85,11 @@ function renderStatus(status) {
   }
 
   const climate = status.climate || {};
-  $("#temperature-value").textContent = climate.valid ? Number(climate.temperatureC).toFixed(1) : "—";
-  $("#humidity-value").textContent = climate.valid ? Math.round(climate.humidityPercent) : "—";
-  $("#climate-dot").style.backgroundColor = climate.fault
-    ? "#c94b40"
-    : climate.valid
-      ? "#31a96c"
-      : "#bbc5cd";
+  $("#temperature-value").textContent = climate.valid ? Number(climate.temperatureC).toFixed(1) : "n/a";
+  $("#humidity-value").textContent = climate.valid ? Math.round(climate.humidityPercent) : "n/a";
+  const climateState = climate.fault ? "fault" : climate.valid ? "healthy" : "waiting";
+  $("#climate-dot").dataset.state = climateState;
+  $("#climate-dot").setAttribute("aria-label", `Climate sensor ${climateState}`);
   $("#climate-status").textContent = climate.fault
     ? "DHT11 read failed. Check D5, 3.3V, ground, and the data pull-up."
     : climate.valid
@@ -98,7 +104,7 @@ function renderStatus(status) {
     reading: "Taking a soil reading",
     watering: `Dose ${Math.max(1, status.cycle + 1)} of ${status.maxCycles}`,
     soaking: "Waiting before the next reading",
-    fault: "Safety hold—check the sensor",
+    fault: "Safety hold: check the sensor",
   })[status.state] || status.state;
   $("#water-now").hidden = running;
   $("#water-now").disabled = status.state !== "idle";
@@ -194,16 +200,18 @@ async function poll() {
     if (historyTick++ % 3 === 0) renderHistory(await api("/api/history"));
   } catch (error) {
     $("#connection-dot").classList.remove("is-online");
-    $("#connection-label").textContent = "Reconnecting…";
+    $("#connection-label").textContent = "Reconnecting...";
   }
 }
 
-async function runAction(action, successMessage) {
+async function runAction(action, successMessage, button) {
+  if (button) button.disabled = true;
   try {
     await api(`/api/actions/${action}`, { method: "POST", headers: csrfHeaders, body: "{}" });
     toast(successMessage);
     await poll();
   } catch (error) { toast(error.message, true); }
+  finally { if (button) button.disabled = false; }
 }
 
 function bindNavigation() {
@@ -226,9 +234,9 @@ function bindNavigation() {
 }
 
 function bindControls() {
-  $("#water-now").addEventListener("click", () => runAction("water", "Watering started"));
-  $("#stop-watering").addEventListener("click", () => runAction("stop", "Pump stopped"));
-  $("#refresh-reading").addEventListener("click", () => runAction("read", "Fresh reading started"));
+  $("#water-now").addEventListener("click", (event) => runAction("water", "Watering started", event.currentTarget));
+  $("#stop-watering").addEventListener("click", (event) => runAction("stop", "Pump stopped", event.currentTarget));
+  $("#refresh-reading").addEventListener("click", (event) => runAction("read", "Fresh reading started", event.currentTarget));
   $("#threshold").addEventListener("input", (event) => { $("#threshold-output").textContent = `${event.target.value}%`; });
   $("#duration").addEventListener("input", (event) => { $("#duration-output").textContent = `${event.target.value} sec`; });
 

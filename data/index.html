@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#173d2b">
+    <title>Aquaris</title>
+    <link rel="stylesheet" href="/app.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to controls</a>
+    <header class="site-header">
+      <a class="brand" href="#overview" aria-label="Aquaris overview">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14M16 17C9 17 5 13 5 6c7 0 11 4 11 11Zm0-5c1-6 5-9 11-9 0 7-4 11-11 11Z"/></svg>
+        <span><strong id="brand-name">Aquaris</strong><small>standalone irrigation</small></span>
+      </a>
+      <div class="header-state"><span id="connection-dot" class="status-dot"></span><span id="connection-label">Connecting</span></div>
+    </header>
+
+    <nav class="tabs" aria-label="Primary">
+      <button class="tab is-active" data-page="overview" aria-current="page">Garden</button>
+      <button class="tab" data-page="settings">Plan</button>
+      <button class="tab" data-page="system">Device</button>
+    </nav>
+
+    <main id="main-content">
+      <section id="overview" class="page is-active" aria-labelledby="overview-title">
+        <div class="section-intro">
+          <div><p class="eyebrow">Live condition</p><h1 id="overview-title">Your soil, at a glance.</h1></div>
+          <button id="refresh-reading" class="quiet-button" type="button">Read sensor</button>
+        </div>
+
+        <div id="fault-banner" class="notice notice-danger" role="alert" hidden>
+          <strong>Sensor needs attention</strong><span id="fault-message">Check the probe wiring.</span>
+        </div>
+
+        <div class="overview-grid">
+          <article class="moisture-panel">
+            <div id="moisture-gauge" class="moisture-gauge" aria-label="Soil moisture">
+              <div class="gauge-inner"><strong id="moisture-value">—</strong><span>% moisture</span></div>
+            </div>
+            <div class="condition-copy">
+              <p id="condition-label" class="condition-label">Taking the first reading…</p>
+              <p id="condition-detail">The sensor wakes briefly to reduce probe corrosion.</p>
+              <dl class="reading-meta">
+                <div><dt>Raw ADC</dt><dd id="raw-value">—</dd></div>
+                <div><dt>Threshold</dt><dd><span id="threshold-value">30</span>%</dd></div>
+                <div><dt>Last read</dt><dd id="last-read">—</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <aside class="action-panel">
+            <p class="eyebrow">Pump control</p>
+            <div class="pump-state"><span id="pump-icon" class="pump-icon" aria-hidden="true">◒</span><div><strong id="pump-label">Pump is off</strong><span id="state-detail">System is ready</span></div></div>
+            <button id="water-now" class="water-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2s7 7.2 7 13a7 7 0 1 1-14 0c0-5.8 7-13 7-13Z"/></svg>
+              Water now
+              <span id="dose-label">10 second dose</span>
+            </button>
+            <button id="stop-watering" class="stop-button" type="button" hidden>Stop pump</button>
+            <p class="safety-note">The hardware watchdog stops the pump after 60 seconds, regardless of settings.</p>
+          </aside>
+        </div>
+
+        <div class="history-layout">
+          <section class="chart-section" aria-labelledby="trend-title">
+            <div class="section-heading"><div><p class="eyebrow">Recent samples</p><h2 id="trend-title">Moisture trend</h2></div><span id="sample-count">0 readings</span></div>
+            <div id="chart-empty" class="chart-empty">The trend will appear after two readings.</div>
+            <svg id="moisture-chart" class="chart" viewBox="0 0 600 180" role="img" aria-label="Recent soil moisture percentage" hidden>
+              <line x1="0" y1="45" x2="600" y2="45"/><line x1="0" y1="90" x2="600" y2="90"/><line x1="0" y1="135" x2="600" y2="135"/>
+              <polyline id="chart-line" points=""/>
+            </svg>
+          </section>
+          <section class="activity-section" aria-labelledby="activity-title">
+            <div class="section-heading"><div><p class="eyebrow">Device journal</p><h2 id="activity-title">Recent activity</h2></div></div>
+            <ol id="activity-list" class="activity-list"><li>Waiting for device history…</li></ol>
+          </section>
+        </div>
+      </section>
+
+      <section id="settings" class="page" aria-labelledby="settings-title" hidden>
+        <div class="section-intro"><div><p class="eyebrow">Automation plan</p><h1 id="settings-title">Water with restraint.</h1></div><button class="primary-button" type="submit" form="settings-form">Save plan</button></div>
+        <form id="settings-form">
+          <section class="form-section">
+            <div class="form-copy"><h2>Watering rules</h2><p>Schedules start with a moisture check. Wet soil is skipped automatically.</p></div>
+            <div class="form-fields">
+              <label class="switch-row"><span><strong>Automatic watering</strong><small>Use enabled schedules below</small></span><input id="auto-watering" type="checkbox" role="switch"></label>
+              <label class="range-field" for="threshold"><span><strong>Dry threshold</strong><output id="threshold-output">30%</output></span><input id="threshold" name="threshold" type="range" min="5" max="95" step="1"><small>Water when the measured moisture is below this level.</small></label>
+              <label class="range-field" for="duration"><span><strong>Duration per dose</strong><output id="duration-output">10 sec</output></span><input id="duration" name="duration" type="range" min="1" max="60" step="1"><small>Each automatic sequence can run up to three doses.</small></label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="form-copy"><h2>Daily schedule</h2><p>Times use the fixed timezone offset configured for this device.</p></div>
+            <div class="form-fields schedule-fields">
+              <div class="schedule-row"><label class="check-label"><input id="schedule-1-enabled" type="checkbox"><span>Morning window</span></label><input id="schedule-1" type="time" aria-label="Morning watering time"></div>
+              <div class="schedule-row"><label class="check-label"><input id="schedule-2-enabled" type="checkbox"><span>Evening window</span></label><input id="schedule-2" type="time" aria-label="Evening watering time"></div>
+              <label class="text-field"><span>Timezone offset from UTC (minutes)</span><input id="timezone-offset" type="number" min="-720" max="840" step="15"><small>India is 330. This keeps schedules independent of your phone.</small></label>
+            </div>
+          </section>
+
+          <details class="advanced-section">
+            <summary><span><strong>Calibration & cycle limits</strong><small>Probe endpoints, reading interval, and soak behavior</small></span></summary>
+            <div class="advanced-body">
+              <label class="text-field"><span>Dry reading (0%)</span><input id="dry-adc" type="number" min="1" max="1023"></label>
+              <label class="text-field"><span>Wet reading (100%)</span><input id="wet-adc" type="number" min="1" max="1023"></label>
+              <label class="text-field"><span>Read every (minutes)</span><input id="read-interval" type="number" min="5" max="1440"></label>
+              <label class="text-field"><span>Soak wait (minutes)</span><input id="soak-minutes" type="number" min="1" max="60"></label>
+              <label class="text-field"><span>Maximum doses</span><input id="max-cycles" type="number" min="1" max="3"></label>
+              <p class="field-note">Dry must be at least 50 ADC counts above wet. Calibrate using real dry soil and fully watered soil.</p>
+            </div>
+          </details>
+          <div class="mobile-save"><button class="primary-button" type="submit">Save plan</button></div>
+        </form>
+      </section>
+
+      <section id="system" class="page" aria-labelledby="system-title" hidden>
+        <div class="section-intro"><div><p class="eyebrow">Local controller</p><h1 id="system-title">Everything lives here.</h1></div></div>
+        <div class="device-grid">
+          <section class="device-summary"><div class="chip-illustration" aria-hidden="true"><span>ESP</span><i></i><i></i><i></i><i></i></div><div><h2>ESP8266 NodeMCU</h2><p>No Blynk, Home Assistant, or home server. The dashboard and automation run directly on this board.</p></div></section>
+          <dl class="device-stats">
+            <div><dt>Wi-Fi</dt><dd id="wifi-name">—</dd><span id="wifi-rssi">—</span></div>
+            <div><dt>Address</dt><dd id="ip-address">—</dd><span>Try aquaris.local</span></div>
+            <div><dt>Uptime</dt><dd id="uptime">—</dd><span>Since last restart</span></div>
+            <div><dt>Free memory</dt><dd id="free-heap">—</dd><span>Dynamic heap</span></div>
+            <div><dt>Clock</dt><dd id="clock-state">—</dd><span>NTP with browser fallback</span></div>
+            <div><dt>Firmware</dt><dd id="firmware-version">—</dd><span>Standalone edition</span></div>
+          </dl>
+        </div>
+        <section class="maintenance">
+          <div><h2>Maintenance</h2><p>Firmware updates and configuration recovery are available only on your local network.</p></div>
+          <div class="maintenance-actions"><a class="quiet-button" href="/update">Update firmware</a><button id="restart-device" class="quiet-button" type="button">Restart</button><button id="factory-reset" class="danger-link" type="button">Erase Wi-Fi & settings</button></div>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="reset-dialog"><form method="dialog"><p class="eyebrow">Irreversible</p><h2>Erase this controller?</h2><p>This removes Wi-Fi, password, schedules, and calibration. The device will restart as a setup access point.</p><div class="dialog-actions"><button value="cancel" class="quiet-button">Keep settings</button><button id="confirm-reset" value="confirm" class="danger-button">Erase everything</button></div></form></dialog>
+  </body>
+</html>

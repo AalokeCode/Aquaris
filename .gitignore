@@ -1,0 +1,22 @@
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Local toolchains and environments
+.venv/
+.venv-*/
+.platformio/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.code-workspace
+
+# Local credentials and generated files
+secrets.*
+*.local
+*.bin
+*.elf
+*.map

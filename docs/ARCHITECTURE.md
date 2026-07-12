@@ -13,6 +13,7 @@ src/main.cpp
   ├── NTP configuration
   ├── SettingsStore
   ├── WateringController
+  ├── EnvironmentSensor
   └── WebApp
 
 SettingsStore
@@ -24,6 +25,11 @@ WateringController
   ├── schedule evaluation
   ├── safety watchdog
   └── bounded RAM history
+
+EnvironmentSensor
+  ├── DHT11 on GPIO14 / D5
+  ├── non-blocking 10-second sampling
+  └── last-valid temperature, humidity, and fault state
 
 WebApp
   ├── static LittleFS assets
@@ -74,6 +80,7 @@ This is defense for a trusted LAN, not secure internet exposure. HTTP traffic is
 - 24 activity events in a circular buffer
 - One synchronous HTTP request at a time
 - Static assets stored in LittleFS
+- Tailwind CSS compiled ahead of time; no runtime framework or CDN
 - No external web dependencies
 
 The release build uses roughly 42% of ESP8266 RAM and 39% of application flash. Actual free heap is visible in the Device tab.

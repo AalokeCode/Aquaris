@@ -9,12 +9,13 @@ Aquaris is an open-source, local-first watering controller for the ESP8266. The 
 
 - Captive Wi-Fi setup portal on first boot
 - Password-protected local dashboard at `http://aquaris.local`
-- Live moisture, raw ADC, pump state, faults, uptime, signal, and memory
+- Live soil moisture, DHT11 temperature/humidity, pump state, faults, uptime, signal, and memory
 - Two schedules, threshold, dose duration, soak time, and cycle limits
 - Manual water, immediate stop, and sensor-read controls
 - Probe power pulsing: GPIO4 is high for only 200 ms per reading
 - Active-low relay boot protection and an independent 60-second pump cutoff
 - Open/short sensor detection that prevents automatic watering
+- Non-blocking DHT11 sampling with stale/fault status
 - 48 recent readings and 24 activity events in RAM
 - NTP time with an automatic browser-clock fallback
 - Browser firmware update at `/update`
@@ -30,6 +31,7 @@ Phone browser ── local Wi-Fi ──> ESP8266 HTTP server
                                   ├── settings in LittleFS
                                   ├── NTP client
                                   ├── A0 moisture sensor
+                                  ├── GPIO14 DHT11 climate sensor
                                   └── GPIO5 relay → 12 V pump
 ```
 
@@ -42,6 +44,7 @@ Automation continues if the internet drops. Scheduled time survives an internet 
 | `A0` | Moisture sensor `AO` | Confirm the NodeMCU board accepts the sensor's analog voltage range |
 | `D2` / GPIO4 | Moisture sensor `VCC` | Pulsed power; never leave the resistive probe continuously powered |
 | `D1` / GPIO5 | Relay `IN` | Firmware assumes an active-low relay |
+| `D5` / GPIO14 | DHT11 `DATA` | Add the module/manufacturer-recommended data pull-up when not integrated |
 | `GND` | Sensor and relay ground | Use the relay module's required common-ground arrangement |
 | Relay contacts | 12 V pump circuit | Do not power the pump from the NodeMCU |
 
@@ -59,6 +62,13 @@ pio device monitor
 ```
 
 Both uploads are required: `upload` installs firmware and `uploadfs` installs the dashboard. If serial upload is unreliable, reduce `upload_speed` in `platformio.ini` to `115200`.
+
+The device UI uses Tailwind CSS at development time and has no runtime CDN dependency. Rebuild its static stylesheet after changing UI classes:
+
+```bash
+npm install
+npm run build:css
+```
 
 ## First-time setup
 
@@ -140,6 +150,8 @@ src/WateringController.cpp
 src/WebApp.cpp
 src/main.cpp                     Wi-Fi, captive DNS, mDNS, composition root
 data/                            Dashboard and setup portal stored in LittleFS
+ui/input.css                     Tailwind source and Aquaris component styles
+package.json                     Reproducible Tailwind CLI build
 ```
 
 ## Contributing and license

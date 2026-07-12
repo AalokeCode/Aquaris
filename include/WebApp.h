@@ -4,13 +4,14 @@
 #include <ESP8266WebServer.h>
 
 #include "Models.h"
+#include "EnvironmentSensor.h"
 #include "SettingsStore.h"
 #include "WateringController.h"
 
 class WebApp {
  public:
   WebApp(AppSettings& settings, SettingsStore& store,
-         WateringController& controller);
+         WateringController& controller, EnvironmentSensor& environment);
 
   void begin(bool setupMode);
   void loop();
@@ -19,6 +20,7 @@ class WebApp {
   AppSettings& settings_;
   SettingsStore& store_;
   WateringController& controller_;
+  EnvironmentSensor& environment_;
   ESP8266WebServer server_{80};
   ESP8266HTTPUpdateServer updater_;
   bool setupMode_ = false;

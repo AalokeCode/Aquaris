@@ -6,6 +6,7 @@
 
 - [ ] `pio run`
 - [ ] `pio run --target buildfs`
+- [ ] `npm run build:css`
 - [ ] `node --check data/app.js`
 - [ ] `node --check data/setup.js`
 - [ ] No credentials, binaries, or `.pio` files are included

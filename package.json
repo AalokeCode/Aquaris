@@ -1,0 +1,12 @@
+{
+  "name": "aquaris-device-ui",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./ui/input.css -o ./data/app.css --minify",
+    "watch:css": "tailwindcss -i ./ui/input.css -o ./data/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.0",
+    "tailwindcss": "^4.3.0"
+  }
+}

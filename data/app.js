@@ -61,6 +61,13 @@ function renderStatus(status) {
   const [label, detail] = conditionFor(status);
   $("#condition-label").textContent = label;
   $("#condition-detail").textContent = detail;
+  $("#soil-health-pill").textContent = status.sensor.fault
+    ? "Fault"
+    : !status.lastRead
+      ? "Waiting"
+      : percent < status.moisture.threshold
+        ? "Dry"
+        : "Healthy";
 
   $("#fault-banner").hidden = !status.sensor.fault;
   if (status.sensor.fault) {
@@ -68,6 +75,20 @@ function renderStatus(status) {
       ? "The probe appears disconnected. Inspect A0, GPIO4, and ground."
       : "The sensor input appears shorted. Disconnect power and inspect the wiring.";
   }
+
+  const climate = status.climate || {};
+  $("#temperature-value").textContent = climate.valid ? Number(climate.temperatureC).toFixed(1) : "—";
+  $("#humidity-value").textContent = climate.valid ? Math.round(climate.humidityPercent) : "—";
+  $("#climate-dot").style.backgroundColor = climate.fault
+    ? "#c94b40"
+    : climate.valid
+      ? "#31a96c"
+      : "#bbc5cd";
+  $("#climate-status").textContent = climate.fault
+    ? "DHT11 read failed. Check D5, 3.3V, ground, and the data pull-up."
+    : climate.valid
+      ? `Updated ${climate.ageSec || 0} seconds ago · sampled every 10 seconds`
+      : "Waiting for the first DHT11 sample.";
 
   const running = status.pumpRunning;
   $("#pump-label").textContent = running ? "Pump is running" : "Pump is off";

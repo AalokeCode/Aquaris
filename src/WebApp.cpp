@@ -24,8 +24,12 @@ String jsonString(const JsonDocument& doc) {
 }  // namespace
 
 WebApp::WebApp(AppSettings& settings, SettingsStore& store,
-               WateringController& controller)
-    : settings_(settings), store_(store), controller_(controller) {}
+               WateringController& controller,
+               EnvironmentSensor& environment)
+    : settings_(settings),
+      store_(store),
+      controller_(controller),
+      environment_(environment) {}
 
 void WebApp::begin(bool setupMode) {
   setupMode_ = setupMode;
@@ -159,6 +163,11 @@ void WebApp::handleStatus() {
   doc["lastRead"] = controller_.lastReadEpoch();
   doc["lastWatered"] = controller_.lastWateredEpoch();
   doc["autoWatering"] = settings_.autoWatering;
+  doc["climate"]["valid"] = environment_.valid();
+  doc["climate"]["fault"] = environment_.fault();
+  doc["climate"]["temperatureC"] = environment_.temperatureC();
+  doc["climate"]["humidityPercent"] = environment_.humidityPercent();
+  doc["climate"]["ageSec"] = environment_.ageSeconds();
   doc["timeSynced"] = time(nullptr) > 1704067200;
   doc["uptimeSec"] = millis() / 1000UL;
   doc["wifi"]["connected"] = WiFi.status() == WL_CONNECTED;

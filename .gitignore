@@ -7,6 +7,7 @@
 .venv/
 .venv-*/
 .platformio/
+node_modules/
 
 # Editors and operating systems
 .DS_Store

@@ -18,6 +18,8 @@ pio --version
 From the repository root:
 
 ```bash
+npm install
+npm run build:css
 pio run
 pio run --target buildfs
 ```
@@ -26,6 +28,8 @@ This builds two separate images:
 
 - `.pio/build/nodemcuv2/firmware.bin` — controller firmware
 - `.pio/build/nodemcuv2/littlefs.bin` — dashboard and setup portal
+
+Tailwind runs only on the development computer. `data/app.css` is the compiled static stylesheet served by the ESP8266.
 
 ## Find the serial port
 

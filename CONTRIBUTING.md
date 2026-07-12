@@ -17,6 +17,8 @@ Thank you for improving Aquaris. Contributions should keep the controller local-
 4. Build both firmware and the LittleFS image:
 
 ```bash
+npm install
+npm run build:css
 pio run
 pio run --target buildfs
 ```
@@ -33,6 +35,7 @@ A pull request should:
 - Avoid blocking delays in the watering control loop.
 - Validate all values received through the HTTP API.
 - Keep the dashboard functional without external fonts, CDNs, analytics, or cloud APIs.
+- Use Tailwind utilities and `ui/input.css`; commit the generated `data/app.css` used by the ESP8266.
 - Include build output and physical-test notes when hardware behavior changes.
 - Update documentation when wiring, endpoints, settings, or behavior changes.
 

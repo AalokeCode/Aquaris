@@ -4,6 +4,7 @@
 #include <ESP8266mDNS.h>
 
 #include "Models.h"
+#include "EnvironmentSensor.h"
 #include "SettingsStore.h"
 #include "WateringController.h"
 #include "WebApp.h"
@@ -11,12 +12,14 @@
 namespace {
 constexpr uint8_t kSensorPowerPin = D2;  // GPIO4
 constexpr uint8_t kPumpRelayPin = D1;    // GPIO5, active-low
+constexpr uint8_t kDht11Pin = D5;        // GPIO14
 constexpr uint32_t kWifiTimeoutMs = 20000;
 
 AppSettings settings;
 SettingsStore settingsStore;
 WateringController controller(settings, kSensorPowerPin, kPumpRelayPin);
-WebApp webApp(settings, settingsStore, controller);
+EnvironmentSensor environment(kDht11Pin);
+WebApp webApp(settings, settingsStore, controller, environment);
 DNSServer dnsServer;
 bool setupMode = false;
 
@@ -64,6 +67,7 @@ void setup() {
 
   // Set the relay output safe before mounting files or joining Wi-Fi.
   controller.begin();
+  environment.begin();
 
   if (!settingsStore.begin()) {
     Serial.println("[fs] LittleFS mount failed; setup cannot persist");
@@ -86,6 +90,7 @@ void setup() {
 
 void loop() {
   controller.loop();
+  environment.loop();
   webApp.loop();
   if (setupMode) dnsServer.processNextRequest();
   if (WiFi.status() == WL_CONNECTED) MDNS.update();

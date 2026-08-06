@@ -6,6 +6,7 @@ const csrfHeaders = { "Content-Type": "application/json", "X-Aquaris": "1" };
 let latestSettings = null;
 let toastTimer = 0;
 let historyTick = 0;
+let pollInFlight = false;
 
 async function api(path, options = {}) {
   const response = await fetch(path, options);
@@ -86,15 +87,14 @@ function renderStatus(status) {
 
   const climate = status.climate || {};
   $("#temperature-value").textContent = climate.valid ? Number(climate.temperatureC).toFixed(1) : "n/a";
-  $("#humidity-value").textContent = climate.valid ? Math.round(climate.humidityPercent) : "n/a";
   const climateState = climate.fault ? "fault" : climate.valid ? "healthy" : "waiting";
   $("#climate-dot").dataset.state = climateState;
-  $("#climate-dot").setAttribute("aria-label", `Climate sensor ${climateState}`);
+  $("#climate-dot").setAttribute("aria-label", `Temperature sensor ${climateState}`);
   $("#climate-status").textContent = climate.fault
-    ? "DHT11 read failed. Check D5, 3.3V, ground, and the data pull-up."
+    ? "DS18B20 read failed. Check D5, 3.3V, ground, and the 4.7k pull-up."
     : climate.valid
       ? `Updated ${climate.ageSec || 0} seconds ago · sampled every 10 seconds`
-      : "Waiting for the first DHT11 sample.";
+      : "Waiting for the first DS18B20 sample.";
 
   const running = status.pumpRunning;
   $("#pump-label").textContent = running ? "Pump is running" : "Pump is off";
@@ -194,13 +194,28 @@ function renderHistory(history) {
 }
 
 async function poll() {
+  if (pollInFlight) return;
+  pollInFlight = true;
   try {
-    const status = await api("/api/status");
-    renderStatus(status);
-    if (historyTick++ % 3 === 0) renderHistory(await api("/api/history"));
-  } catch (error) {
-    $("#connection-dot").classList.remove("is-online");
-    $("#connection-label").textContent = "Reconnecting...";
+    try {
+      const status = await api("/api/status");
+      renderStatus(status);
+    } catch (error) {
+      $("#connection-dot").classList.remove("is-online");
+      $("#connection-label").textContent = "Reconnecting…";
+      console.warn("Status refresh failed", error);
+      return;
+    }
+
+    if (historyTick++ % 3 === 0) {
+      try {
+        renderHistory(await api("/api/history"));
+      } catch (error) {
+        console.warn("History refresh failed", error);
+      }
+    }
+  } finally {
+    pollInFlight = false;
   }
 }
 

@@ -6,7 +6,7 @@ Aquaris switches water and electrical power. The software safety controls reduce
 
 - ESP8266 NodeMCU 1.0 / ESP-12E
 - Resistive soil moisture sensor with analog output
-- DHT11 temperature and humidity sensor
+- Waterproof three-wire DS18B20 temperature sensor
 - One-channel, active-low relay module compatible with the controller logic level
 - 12 V DC pump
 - 12 V power supply sized for pump startup current
@@ -20,9 +20,10 @@ NodeMCU D2 / GPIO4 ───────────── Sensor VCC
 NodeMCU A0 ───────────────────── Sensor AO
 NodeMCU GND ──────────────────── Sensor GND
 
-NodeMCU D5 / GPIO14 ──────────── DHT11 DATA
-NodeMCU 3V3 ──────────────────── DHT11 VCC
-NodeMCU GND ──────────────────── DHT11 GND
+NodeMCU D5 / GPIO14 ──────────── DS18B20 DATA (typically yellow)
+NodeMCU 3V3 ──────────────────── DS18B20 VCC (typically red)
+NodeMCU GND ──────────────────── DS18B20 GND (typically black)
+NodeMCU 3V3 ── 4.7 kΩ resistor ── DS18B20 DATA
 
 NodeMCU D1 / GPIO5 ───────────── Relay IN
 Controller/relay ground ──────── Relay GND (when required by module)
@@ -34,7 +35,7 @@ Pump negative ────────────────── 12 V negati
 
 The relay is assumed to be active-low. Aquaris drives GPIO5 high during boot to keep the pump off. Confirm this behavior with a meter or safe test load before connecting the pump.
 
-Use the DHT11 module's integrated data pull-up, or add the pull-up recommended by the sensor/module manufacturer between DATA and 3.3 V. Do not power a bare DHT11 data line at 5 V when it is connected directly to the ESP8266.
+The pictured probe uses the common red/VCC, black/GND, and yellow/DATA color convention, but cable colors are not standardized; verify them against the probe listing before applying power. The external 4.7 kΩ resistor between DATA and 3.3 V is required for reliable one-wire communication. Power and pull the data line up to 3.3 V when it is connected directly to the ESP8266.
 
 ## Analog-input warning
 

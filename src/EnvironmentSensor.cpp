@@ -2,36 +2,51 @@
 
 #include <math.h>
 
-EnvironmentSensor::EnvironmentSensor(uint8_t pin) : dht_(pin, DHT11) {}
+EnvironmentSensor::EnvironmentSensor(uint8_t pin)
+    : oneWire_(pin), sensors_(&oneWire_) {}
 
 void EnvironmentSensor::begin() {
-  dht_.begin();
+  sensors_.begin();
+  sensors_.setResolution(12);
+  sensors_.setWaitForConversion(false);
   lastAttemptMs_ = millis() - kReadIntervalMs + kInitialDelayMs;
 }
 
 void EnvironmentSensor::loop() {
-  if (millis() - lastAttemptMs_ >= kReadIntervalMs) read();
+  const uint32_t now = millis();
+  if (conversionPending_ &&
+      (sensors_.isConversionComplete() ||
+       now - conversionStartedMs_ >= kConversionTimeMs)) {
+    finishConversion();
+  } else if (!conversionPending_ &&
+             now - lastAttemptMs_ >= kReadIntervalMs) {
+    startConversion();
+  }
 }
 
-void EnvironmentSensor::read() {
+void EnvironmentSensor::startConversion() {
   lastAttemptMs_ = millis();
-  const float humidity = dht_.readHumidity();
-  const float temperature = dht_.readTemperature();
+  sensors_.requestTemperatures();
+  conversionStartedMs_ = millis();
+  conversionPending_ = true;
+}
 
-  if (isnan(humidity) || isnan(temperature) || humidity < 0.0F ||
-      humidity > 100.0F || temperature < -20.0F || temperature > 80.0F) {
+void EnvironmentSensor::finishConversion() {
+  conversionPending_ = false;
+  const float temperature = sensors_.getTempCByIndex(0);
+
+  if (isnan(temperature) || temperature == DEVICE_DISCONNECTED_C ||
+      temperature < -55.0F || temperature > 125.0F) {
     fault_ = true;
-    Serial.println("[climate] DHT11 read failed");
+    Serial.println("[temperature] DS18B20 read failed");
     return;
   }
 
-  humidityPercent_ = humidity;
   temperatureC_ = temperature;
   lastValidMs_ = millis();
   valid_ = true;
   fault_ = false;
-  Serial.printf("[climate] %.1f C, %.0f%% RH\n", temperatureC_,
-                humidityPercent_);
+  Serial.printf("[temperature] %.2f C\n", temperatureC_);
 }
 
 uint32_t EnvironmentSensor::ageSeconds() const {

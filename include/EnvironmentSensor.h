@@ -1,7 +1,8 @@
 #pragma once
 
 #include <Arduino.h>
-#include <DHT.h>
+#include <DallasTemperature.h>
+#include <OneWire.h>
 
 class EnvironmentSensor {
  public:
@@ -13,20 +14,23 @@ class EnvironmentSensor {
   bool valid() const { return valid_; }
   bool fault() const { return fault_; }
   float temperatureC() const { return temperatureC_; }
-  float humidityPercent() const { return humidityPercent_; }
   uint32_t ageSeconds() const;
 
  private:
   static constexpr uint32_t kReadIntervalMs = 10000UL;
-  static constexpr uint32_t kInitialDelayMs = 2200UL;
+  static constexpr uint32_t kInitialDelayMs = 1000UL;
+  static constexpr uint32_t kConversionTimeMs = 750UL;
 
-  DHT dht_;
+  OneWire oneWire_;
+  DallasTemperature sensors_;
   uint32_t lastAttemptMs_ = 0;
+  uint32_t conversionStartedMs_ = 0;
   uint32_t lastValidMs_ = 0;
   float temperatureC_ = 0.0F;
-  float humidityPercent_ = 0.0F;
+  bool conversionPending_ = false;
   bool valid_ = false;
   bool fault_ = false;
 
-  void read();
+  void startConversion();
+  void finishConversion();
 };

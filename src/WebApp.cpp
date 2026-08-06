@@ -126,8 +126,10 @@ void WebApp::serveFile(const String& path, const String& contentType,
   }
   File file = LittleFS.open(path, "r");
   addCommonHeaders();
-  server_.sendHeader("Cache-Control",
-                     path.endsWith(".html") ? "no-store" : "public, max-age=3600");
+  server_.sendHeader(
+      "Cache-Control",
+      path.endsWith(".html") ? "no-store"
+                             : "no-cache, max-age=0, must-revalidate");
   server_.streamFile(file, contentType);
   file.close();
 }
@@ -166,7 +168,6 @@ void WebApp::handleStatus() {
   doc["climate"]["valid"] = environment_.valid();
   doc["climate"]["fault"] = environment_.fault();
   doc["climate"]["temperatureC"] = environment_.temperatureC();
-  doc["climate"]["humidityPercent"] = environment_.humidityPercent();
   doc["climate"]["ageSec"] = environment_.ageSeconds();
   doc["timeSynced"] = time(nullptr) > 1704067200;
   doc["uptimeSec"] = millis() / 1000UL;
@@ -177,7 +178,7 @@ void WebApp::handleStatus() {
   doc["system"]["freeHeap"] = ESP.getFreeHeap();
   doc["system"]["chipId"] = String(ESP.getChipId(), HEX);
   doc["system"]["flashSize"] = ESP.getFlashChipRealSize();
-  doc["system"]["firmware"] = "1.0.0";
+  doc["system"]["firmware"] = "1.1.0";
   sendJson(200, jsonString(doc));
 }
 

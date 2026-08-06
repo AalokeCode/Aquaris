@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#07090c">
     <title>Aquaris</title>
-    <link rel="stylesheet" href="/app.css">
-    <script src="/app.js" defer></script>
+    <link rel="stylesheet" href="/app.css?v=1.1.0">
+    <script src="/app.js?v=1.1.0" defer></script>
   </head>
   <body class="min-h-screen bg-aq-shell font-sans text-aq-paper antialiased selection:bg-aq-accent selection:text-aq-accent-ink">
     <a class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-aq-panel-high focus:px-4 focus:py-3 focus:text-aq-ink" href="#main-content">Skip to controls</a>
@@ -33,7 +33,7 @@
       <main id="main-content" class="min-w-0 px-4 py-7 md:px-8 md:py-10 lg:px-10">
         <section id="overview" class="page is-active" aria-labelledby="overview-title">
           <div class="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div><p class="mb-2 text-[.68rem] font-bold uppercase tracking-[.16em] text-aq-accent">Overview</p><h1 id="overview-title" class="max-w-2xl text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Soil, climate and pump</h1><p class="mt-2 max-w-xl text-sm leading-6 text-aq-soft">Live readings and the next control state, held locally on this device.</p></div>
+            <div><p class="mb-2 text-[.68rem] font-bold uppercase tracking-[.16em] text-aq-accent">Overview</p><h1 id="overview-title" class="max-w-2xl text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Soil, temperature and pump</h1><p class="mt-2 max-w-xl text-sm leading-6 text-aq-soft">Live readings and the next control state, held locally on this device.</p></div>
             <button id="refresh-reading" class="quiet-button" type="button">Refresh soil</button>
           </div>
 
@@ -56,12 +56,11 @@
             </article>
 
             <article class="min-h-80 bg-aq-panel-high p-5 text-aq-ink sm:p-6 lg:col-span-3">
-              <div class="flex items-start justify-between"><div><span class="component-index">02 / DHT11</span><h2 class="mt-2 text-xl font-semibold tracking-[-.03em]">Air climate</h2></div><span id="climate-dot" class="climate-dot size-2.5 rounded-full bg-aq-line" data-state="waiting" aria-label="Climate sensor waiting"></span></div>
-              <div class="mt-10 space-y-7">
+              <div class="flex items-start justify-between"><div><span class="component-index">02 / DS18B20</span><h2 class="mt-2 text-xl font-semibold tracking-[-.03em]">Probe temperature</h2></div><span id="climate-dot" class="climate-dot size-2.5 rounded-full bg-aq-line" data-state="waiting" aria-label="Temperature sensor waiting"></span></div>
+              <div class="mt-10">
                 <div><p class="metric-label">Temperature</p><p class="mt-1 text-5xl font-semibold tracking-[-.06em]"><span id="temperature-value">n/a</span><span class="ml-1 text-xl text-aq-muted">°C</span></p></div>
-                <div><p class="metric-label">Relative humidity</p><p class="mt-1 text-5xl font-semibold tracking-[-.06em]"><span id="humidity-value">n/a</span><span class="ml-1 text-xl text-aq-muted">%</span></p></div>
               </div>
-              <p id="climate-status" class="mt-7 border-t border-aq-line pt-4 text-xs leading-5 text-aq-muted" role="status" aria-live="polite">Waiting for the first DHT11 sample.</p>
+              <p id="climate-status" class="mt-7 border-t border-aq-line pt-4 text-xs leading-5 text-aq-muted" role="status" aria-live="polite">Waiting for the first DS18B20 sample.</p>
             </article>
 
             <aside class="flex min-h-80 flex-col bg-aq-accent p-5 text-aq-accent-ink sm:p-6 lg:col-span-4">

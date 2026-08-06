@@ -27,9 +27,9 @@ WateringController
   └── bounded RAM history
 
 EnvironmentSensor
-  ├── DHT11 on GPIO14 / D5
+  ├── DS18B20 on GPIO14 / D5
   ├── non-blocking 10-second sampling
-  └── last-valid temperature, humidity, and fault state
+  └── last-valid temperature and fault state
 
 WebApp
   ├── static LittleFS assets

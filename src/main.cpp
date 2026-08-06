@@ -12,13 +12,13 @@
 namespace {
 constexpr uint8_t kSensorPowerPin = D2;  // GPIO4
 constexpr uint8_t kPumpRelayPin = D1;    // GPIO5, active-low
-constexpr uint8_t kDht11Pin = D5;        // GPIO14
+constexpr uint8_t kTemperaturePin = D5;  // GPIO14, DS18B20 data
 constexpr uint32_t kWifiTimeoutMs = 20000;
 
 AppSettings settings;
 SettingsStore settingsStore;
 WateringController controller(settings, kSensorPowerPin, kPumpRelayPin);
-EnvironmentSensor environment(kDht11Pin);
+EnvironmentSensor environment(kTemperaturePin);
 WebApp webApp(settings, settingsStore, controller, environment);
 DNSServer dnsServer;
 bool setupMode = false;
